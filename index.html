@@ -152,7 +152,7 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white
       <p class="muted small" style="margin:0">Điền xong, bạn sẽ nhận ngay một mã quà ngẫu nhiên.</p>
       <label>Họ và tên<input name="name" required maxlength="60" autocomplete="name" autocapitalize="words"></label>
       <div class="row">
-        <label>Lớp<input name="cls" required maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ: A1K29"></label>
+        <label>Lớp<input name="cls" required maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ví dụ: 11A2"></label>
         <label>Ban
           <select name="ban" required>
             <option value="" selected disabled>Chọn ban</option>
@@ -236,15 +236,15 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white
 const $=s=>document.querySelector(s);
 
 /* Cài đặt. Để url trống thì trang chạy chế độ xem thử và chỉ lưu trên trình duyệt. */
-const CFG={url:'https://ecopgen5-giangsinh-default-rtdb.firebaseio.com',apiKey:'AIzaSyCx7CeyWkVm1iqyhZg7W-tAESZGK_8DHJY',adminEmail:'eventclubofphc@gmail.com',prefix:'ECOP',total:80};
+const CFG={url:'https://ecopgen5-giangsinh-default-rtdb.firebaseio.com',apiKey:'AIzaSyCx7CeyWkVm1iqyhZg7W-tAESZGK_8DHJY',adminEmail:'eventclubofphc@gmail.com',prefix:'ECOP',total:150};
 const LIVE=!!CFG.url;
 const keyOf=e=>e.replace(/[.#$\[\]\/]/g,c=>c==='.'?',':'_');
-const pad=i=>CFG.prefix+String(i).padStart(2,'0');
+const pad=i=>CFG.prefix+String(i).padStart(3,'0');
 const wait=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms||15000))]);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 /* Chế độ xem thử: lưu trên trình duyệt này */
-const KEY='ecop-gift-preview';
+const KEY='ecop-gift-preview-v2';
 let db=null;
 function fresh(){const pool=[];for(let i=1;i<=CFG.total;i++)pool.push(pad(i));return{pool:shuffle(pool),regs:[]}}
 if(!LIVE){
